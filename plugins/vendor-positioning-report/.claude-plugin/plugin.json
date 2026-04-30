@@ -1,0 +1,9 @@
+{
+  "name": "vendor-positioning-report",
+  "version": "1.0.0",
+  "description": "Create independent, evidence-based vendor positioning matrix reports with sourced scoring, original two-axis matrices, and bank/regulatory due-diligence appendices",
+  "author": {
+    "name": "Thomas Klok Rohde"
+  },
+  "keywords": ["vendor", "market-analysis", "positioning-matrix", "due-diligence", "sourcing", "evaluation", "procurement", "enterprise-architecture"]
+}

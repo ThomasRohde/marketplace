@@ -210,6 +210,17 @@ Autonomous agent-driven optimization loop — iteratively modify an artifact, ev
 
 **Keywords:** autoresearch, optimization, hill-climbing, autonomous, iterative, benchmark, performance, tuning
 
+### vendor-positioning-report
+
+Create independent, evidence-based vendor positioning matrix reports with sourced scoring, original two-axis matrices, and bank/regulatory due-diligence appendices.
+
+**Install:**
+```shell
+/plugin install vendor-positioning-report@thomas-rohde-plugins
+```
+
+**Keywords:** vendor, market-analysis, positioning-matrix, due-diligence, sourcing, evaluation, procurement, enterprise-architecture
+
 ## Managing Updates
 
 Update your local copy of this marketplace:
@@ -250,8 +261,7 @@ marketplace/
 │   ├── plugin-integrator/   # Skill-to-plugin integration
 │   ├── prd-writer/          # PRD writing with ambiguity tracking
 │   ├── sapphire-design/     # Sapphire design system plugin
-│   └── skill-creator/       # Skill creation & eval plugin
-└── README.md               # This file
+│   └── skill-creator/       # Skill creation & eval plugin│   └── vendor-positioning-report/ # Independent vendor positioning matrix reports└── README.md               # This file
 ```
 
 ## Contact
