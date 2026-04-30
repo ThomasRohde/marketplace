@@ -1,6 +1,6 @@
 # Vendor Positioning Report Plugin for Claude Code
 
-Create independent, evidence-based vendor positioning matrix reports with sourced scoring, original two-axis matrices, and bank/regulatory due-diligence appendices.
+Create independent, evidence-based vendor positioning matrix reports with sourced scoring, original two-axis matrices, and bank/regulatory due-diligence appendices — delivered as PDF, Microsoft Word/DOCX, or both.
 
 ## Features
 
@@ -8,7 +8,7 @@ Create independent, evidence-based vendor positioning matrix reports with source
 - **Evidence-led Scoring**: Every vendor score is backed by cited sources in a structured ledger — no plausible-sounding guesses
 - **Report Scaffolding**: A Python script scaffolds the full report repository (config, data directories, helper scripts) in one command
 - **Regulatory Due Diligence**: Includes security, resilience, data residency, outsourcing risk, exit, auditability, and contractual-control checks for financial-services contexts
-- **Automated Rendering**: Scripts compute axis scores, render the matrix PNG, build the Markdown report, and verify the output PDF
+- **Automated Rendering**: Scripts compute axis scores, render the matrix PNG, build the Markdown report, and verify output in PDF and/or Microsoft Word/DOCX format
 
 ## Installation
 
@@ -29,7 +29,7 @@ The `vendor-positioning-report` skill activates automatically when you ask to:
 - Build an analyst-style market matrix or provider landscape
 - Produce a technology shortlist with a two-axis vendor chart
 - Generate a sourced scoring model for vendor evaluation
-- Write a vendor evaluation package as a PDF or Markdown report
+- Write a vendor evaluation package as a PDF, Microsoft Word/DOCX, or Markdown report
 - Compare vendors for a technology market with transparent scoring
 
 ### Example Requests
@@ -48,7 +48,7 @@ The `vendor-positioning-report` skill activates automatically when you ask to:
 - **References**: `source_policy.md` — source tiers, source ledger schema, citation rules, and search patterns
 - **References**: `templates.md` — reusable text templates for AGENTS.md, factsheets, RFI questions, disclaimer, and review checklist
 - **References**: `pdf_style_guide.md` — PDF and chart style rules that avoid analyst-firm imitation
-- **Scripts**: `scaffold_report.py`, `score_vendors.py`, `render_matrix.py`, `build_report.py`, `build_pdf_reportlab.py` (WeasyPrint fallback), `verify_pdf.py`
+- **Scripts**: `scaffold_report.py`, `score_vendors.py`, `render_matrix.py`, `build_report.py`, `build_pdf_reportlab.py` (WeasyPrint fallback), `verify_pdf.py`, `build_docx.py`, `verify_docx.py`
 - **Agent**: `agents/openai.yaml` — OpenAI agent interface definition
 
 ## License

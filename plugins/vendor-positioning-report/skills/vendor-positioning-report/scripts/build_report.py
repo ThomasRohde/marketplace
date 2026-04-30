@@ -100,11 +100,11 @@ def write_pdf_or_html(md_path: Path, pdf_path: Path, css_path: Path | None) -> b
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build Markdown and PDF report outputs.")
+    parser = argparse.ArgumentParser(description="Build Markdown and optional PDF report outputs.")
     parser.add_argument("--config", required=True, help="Path to report_config.yaml")
     parser.add_argument("--template-dir", default="templates")
     parser.add_argument("--output-md", required=True)
-    parser.add_argument("--output-pdf", required=True)
+    parser.add_argument("--output-pdf", default="", help="PDF output path. Defaults to outputs.pdf from report_config.yaml.")
     parser.add_argument("--css", default="templates/report.css")
     parser.add_argument("--skip-pdf", action="store_true")
     args = parser.parse_args()
@@ -112,13 +112,18 @@ def main() -> None:
     config_path = Path(args.config)
     template_dir = Path(args.template_dir)
     output_md = Path(args.output_md)
-    output_pdf = Path(args.output_pdf)
 
     build_markdown(config_path, template_dir, output_md)
     print(f"Wrote Markdown to {output_md}")
 
     if args.skip_pdf:
         return
+
+    config = load_yaml(config_path)
+    output_pdf_text = args.output_pdf or str((config.get("outputs") or {}).get("pdf") or "")
+    if not output_pdf_text:
+        raise SystemExit("--output-pdf is required unless --skip-pdf is set")
+    output_pdf = Path(output_pdf_text)
 
     wrote_pdf = write_pdf_or_html(
         md_path=output_md,

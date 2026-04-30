@@ -30,8 +30,9 @@ Create independent, evidence-based vendor evaluation reports for internal enterp
 4. Collect evidence into `data/source_ledger.csv`.
 5. Score vendors using `methodology/scoring_model.yaml`.
 6. Render an original two-axis matrix; disclose observed-axis zoom when used.
-7. Build Markdown and PDF outputs; use ReportLab fallback if WeasyPrint is unavailable.
-8. Verify PDF, citations, scoring, and legal/IP guardrails. Keep render-check PNGs outside `outputs/final`.
+7. Build Markdown plus the requested final target: PDF, Microsoft Word DOCX, or both.
+8. For PDF, use ReportLab fallback if WeasyPrint is unavailable. For Word, build DOCX from rendered Markdown and verify the package.
+9. Verify output layout, citations, scoring, and legal/IP guardrails. Keep render-check PNGs outside `outputs/final`.
 ```
 
 ## Market Definition
@@ -163,9 +164,11 @@ Notes:
 
 Notes:
 
-## PDF
+## Output package
 
-- [ ] PDF rendered and inspected
+- [ ] Output target matches the user request
+- [ ] PDF rendered and inspected, if requested
+- [ ] DOCX structurally verified and visually inspected, if requested
 - [ ] Matrix legible
 - [ ] Tables legible
 - [ ] No broken layout

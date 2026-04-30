@@ -1,4 +1,4 @@
 interface:
   display_name: "Vendor Positioning Report"
-  short_description: "Build sourced vendor positioning matrices"
-  default_prompt: "Use $vendor-positioning-report to create an independent vendor positioning matrix report for a technology market."
+  short_description: "Build sourced vendor reports as PDF or Word"
+  default_prompt: "Use $vendor-positioning-report to create an independent vendor positioning matrix report for a technology market, with PDF, Microsoft Word, or both as the final target."

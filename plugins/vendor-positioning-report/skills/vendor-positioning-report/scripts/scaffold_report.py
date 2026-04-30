@@ -15,7 +15,9 @@ HELPER_SCRIPTS = [
     "render_matrix.py",
     "build_report.py",
     "build_pdf_reportlab.py",
+    "build_docx.py",
     "verify_pdf.py",
+    "verify_docx.py",
 ]
 
 
@@ -58,8 +60,17 @@ def yaml_list(items: list[str], indent: int = 4) -> str:
     return "\n".join(f"{prefix}- {q(item)}" for item in items)
 
 
-def report_config(market: str, market_slug: str, as_of_date: str, owner: str, buyer_profile: str, geography: list[str]) -> str:
+def report_config(
+    market: str,
+    market_slug: str,
+    as_of_date: str,
+    owner: str,
+    buyer_profile: str,
+    geography: list[str],
+    target_format: str,
+) -> str:
     pdf_name = f"independent-vendor-positioning-matrix-{market_slug}-{as_of_date}.pdf"
+    docx_name = f"independent-vendor-positioning-matrix-{market_slug}-{as_of_date}.docx"
     md_name = f"independent-vendor-positioning-matrix-{market_slug}-{as_of_date}.md"
     png_name = f"vendor-positioning-matrix-{market_slug}-{as_of_date}.png"
     source_name = f"source-ledger-{market_slug}-{as_of_date}.csv"
@@ -113,8 +124,10 @@ def report_config(market: str, market_slug: str, as_of_date: str, owner: str, bu
             "  show_confidence_bands: true",
             "",
             "outputs:",
+            f"  target_format: {q(target_format)}",
             f"  markdown: {q(f'outputs/final/{md_name}')}",
             f"  pdf: {q(f'outputs/final/{pdf_name}')}",
+            f"  docx: {q(f'outputs/final/{docx_name}')}",
             f"  matrix_png: {q(f'outputs/final/{png_name}')}",
             f"  source_ledger: {q(f'outputs/final/{source_name}')}",
             f"  scoring_results: {q(f'outputs/final/{scoring_name}')}",
@@ -153,9 +166,11 @@ Create independent, evidence-based vendor evaluation reports for internal enterp
 7. Create vendor factsheets with citations.
 8. Score vendors using `methodology/scoring_model.yaml`.
 9. Render an original two-axis matrix using `scripts/render_matrix.py`; use observed-axis zoom for readability unless a fixed 0-100 benchmark view is required.
-10. Build Markdown and PDF outputs using `scripts/build_report.py`; if WeasyPrint is unavailable, use `scripts/build_pdf_reportlab.py`.
-11. Run `scripts/verify_pdf.py` and fix layout, citation, or scoring issues; keep rendered QA pages in `outputs/draft`.
-12. Produce final PDF, Markdown, matrix PNG, source ledger, scoring results, and review checklist.
+10. Build Markdown plus the requested final target from `outputs.target_format`: `pdf`, `docx`, or `both`.
+11. For PDF, use `scripts/build_report.py`; if WeasyPrint is unavailable, use `scripts/build_pdf_reportlab.py`.
+12. For Microsoft Word, use `scripts/build_docx.py` and verify with `scripts/verify_docx.py`; visually render/check the DOCX when document tooling is available.
+13. Run the relevant verification script and fix layout, citation, or scoring issues; keep rendered QA pages in `outputs/draft`.
+14. Produce final Markdown, matrix PNG, source ledger, scoring results, review checklist, and the selected PDF and/or DOCX target.
 
 ## Bank-specific checks
 
@@ -306,9 +321,11 @@ REVIEWER_CHECKLIST_MD = """
 - [ ] No paywalled content is scraped or transformed.
 - [ ] Disclaimer is included.
 
-## PDF
+## Output package
 
-- [ ] PDF rendered and inspected.
+- [ ] Output target matches the user request.
+- [ ] PDF rendered and inspected, if requested.
+- [ ] DOCX structurally verified and visually inspected, if requested.
 - [ ] Matrix is legible.
 - [ ] Tables are legible.
 - [ ] Page numbers and confidentiality label are present.
@@ -550,9 +567,11 @@ Notes:
 
 Notes:
 
-## PDF
+## Output package
 
-- [ ] PDF rendered and inspected
+- [ ] Output target matches the user request
+- [ ] PDF rendered and inspected, if requested
+- [ ] DOCX structurally verified and visually inspected, if requested
 - [ ] Matrix legible
 - [ ] Tables legible
 - [ ] No broken layout
@@ -596,6 +615,7 @@ def scaffold(args: argparse.Namespace) -> None:
             owner=args.owner,
             buyer_profile=args.buyer_profile,
             geography=geography,
+            target_format=args.target_format,
         ),
         args.force,
     )
@@ -617,8 +637,10 @@ def scaffold(args: argparse.Namespace) -> None:
     print("Next steps:")
     print("1. Define the market and inclusion criteria.")
     print("2. Populate data/source_ledger.csv and data/scoring_evidence.csv.")
-    print("3. Run scripts/score_vendors.py, scripts/render_matrix.py, scripts/build_report.py, and scripts/verify_pdf.py.")
-    print("4. If WeasyPrint cannot write a PDF, run scripts/build_pdf_reportlab.py against the rendered Markdown.")
+    print("3. Set outputs.target_format to pdf, docx, or both.")
+    print("4. Run scripts/score_vendors.py, scripts/render_matrix.py, and scripts/build_report.py.")
+    print("5. For PDF fallback, run scripts/build_pdf_reportlab.py against the rendered Markdown.")
+    print("6. For Word output, run scripts/build_docx.py and scripts/verify_docx.py.")
 
 
 def main() -> None:
@@ -629,6 +651,7 @@ def main() -> None:
     parser.add_argument("--owner", default="Enterprise Architecture")
     parser.add_argument("--buyer-profile", default="Large regulated financial institution")
     parser.add_argument("--geography", default="EU,UK,Global vendors with EU support")
+    parser.add_argument("--target-format", default="pdf", choices=["pdf", "docx", "both"])
     parser.add_argument("--force", action="store_true", help="Overwrite existing files")
     args = parser.parse_args()
     scaffold(args)

@@ -32,7 +32,9 @@ vendor-positioning-report/
     render_matrix.py
     build_report.py
     build_pdf_reportlab.py
+    build_docx.py
     verify_pdf.py
+    verify_docx.py
   outputs/
     draft/
     final/
@@ -51,7 +53,7 @@ data/scoring_evidence.csv
 scripts/score_vendors.py
 scripts/render_matrix.py
 scripts/build_report.py
-outputs/final/<report-name>.pdf
+outputs/final/<report-name>.pdf or outputs/final/<report-name>.docx
 ```
 
 ## Workflow
@@ -66,8 +68,10 @@ outputs/final/<report-name>.pdf
 8. Score vendors using `methodology/scoring_model.yaml`.
 9. Render an original two-axis matrix. Use observed-axis zoom for readable vendor comparison unless the report explicitly needs a fixed 0-100 benchmark view.
 10. Write the Markdown report.
-11. Build the PDF and verify rendered pages. If WeasyPrint cannot run because native dependencies are unavailable, build Markdown/HTML first and then use the ReportLab fallback script.
-12. Deliver final PDF, Markdown, matrix PNG, source ledger, scoring results, and review checklist.
+11. Build the requested final target from `outputs.target_format`: `pdf`, `docx`, or `both`.
+12. For PDF, verify rendered pages. If WeasyPrint cannot run because native dependencies are unavailable, build Markdown/HTML first and then use the ReportLab fallback script.
+13. For Microsoft Word, build the DOCX from rendered Markdown, run structural verification, and visually inspect rendered DOCX pages when document tooling is available.
+14. Deliver final Markdown, matrix PNG, source ledger, scoring results, review checklist, and the selected PDF and/or DOCX target.
 
 ## Market Definition Requirements
 
@@ -99,11 +103,12 @@ List every excluded vendor in an appendix with a reason and evidence IDs.
 
 ## Deliverable Package
 
-Expected final files:
+Expected final files. Include PDF, DOCX, or both depending on `outputs.target_format` and the user's request:
 
 ```text
 outputs/final/
-  independent-vendor-positioning-matrix-<market>-<date>.pdf
+  independent-vendor-positioning-matrix-<market>-<date>.pdf   # if PDF requested
+  independent-vendor-positioning-matrix-<market>-<date>.docx  # if Word requested
   independent-vendor-positioning-matrix-<market>-<date>.md
   vendor-positioning-matrix-<market>-<date>.png
   source-ledger-<market>-<date>.csv
@@ -162,6 +167,15 @@ PDF gate:
 - Page numbers and confidentiality label are present.
 - Markdown source and PDF are consistent.
 - Rendered QA page PNGs are kept in `outputs/draft`, not mixed into `outputs/final`.
+
+Word/DOCX gate:
+
+- DOCX package opens and contains extractable text.
+- Matrix image is embedded and legible.
+- Tables wrap cleanly and do not clip text.
+- Source appendix remains readable.
+- Rendered DOCX QA pages are inspected when rendering tools are available.
+- Markdown source and DOCX are consistent.
 
 Decision usefulness gate:
 

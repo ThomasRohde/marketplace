@@ -1,6 +1,6 @@
 ---
 name: vendor-positioning-report
-description: Create or update independent vendor positioning matrix reports. Use when asked for magic quadrant style vendor comparisons, analyst-style market matrices, provider landscapes, technology shortlists, two-axis vendor charts, sourced scoring models, or PDF/Markdown vendor evaluation packages. Produces original, evidence-led reports with source ledgers, transparent scoring, bank/regulatory due diligence, and safeguards against Gartner or other analyst-firm imitation.
+description: Create or update independent vendor positioning matrix reports. Use when asked for magic quadrant style vendor comparisons, analyst-style market matrices, provider landscapes, technology shortlists, two-axis vendor charts, sourced scoring models, or PDF, Microsoft Word/DOCX, and Markdown vendor evaluation packages. Produces original, evidence-led reports with source ledgers, transparent scoring, bank/regulatory due diligence, and safeguards against Gartner or other analyst-firm imitation.
 ---
 
 # Vendor Positioning Report
@@ -14,7 +14,7 @@ Create independent, evidence-based vendor evaluation reports with an original tw
 - Use original axes, labels, scoring, visual style, and report structure.
 - Cite every non-obvious factual claim with source IDs from `data/source_ledger.csv`.
 - Separate evidence from assessment. Use explicit gaps such as `No public evidence found`, `Vendor confirmation required`, or `Internal SME assessment required`.
-- Include the independent research disclaimer in every final report and PDF.
+- Include the independent research disclaimer in every final report, including PDF and Microsoft Word outputs.
 - For regulated financial-services contexts, include security, resilience, data residency, outsourcing risk, exit, auditability, identity integration, and contractual-control checks.
 
 ## Quick Start
@@ -22,7 +22,7 @@ Create independent, evidence-based vendor evaluation reports with an original tw
 When starting a new report package, scaffold the repository:
 
 ```bash
-python <skill-dir>/scripts/scaffold_report.py --target . --market "Market name" --as-of-date YYYY-MM-DD
+python <skill-dir>/scripts/scaffold_report.py --target . --market "Market name" --as-of-date YYYY-MM-DD --target-format pdf
 ```
 
 Then work in this order:
@@ -36,8 +36,9 @@ Then work in this order:
 7. Fill `data/scoring_evidence.csv` with cited, dimension-level scoring evidence.
 8. Run `scripts/score_vendors.py` to produce `data/scoring_results.csv`.
 9. Run `scripts/render_matrix.py` to produce the matrix PNG. Use the default observed-axis viewport for readability; use `--axis-mode full` only when the report needs a fixed 0-100 benchmark view.
-10. Write the report Markdown, build the PDF, and run `scripts/verify_pdf.py`. If WeasyPrint is unavailable, build the Markdown first and use `scripts/build_pdf_reportlab.py` as the PDF fallback.
-11. Deliver the PDF, Markdown, matrix PNG, source ledger, scoring results, and review checklist.
+10. Confirm or read the target output from `outputs.target_format`: `pdf`, `docx`, or `both`. If the user has not specified a target and the deliverable format matters, ask whether they want PDF, Microsoft Word, or both.
+11. Write the report Markdown. For PDF, run `scripts/build_report.py` and `scripts/verify_pdf.py`; if WeasyPrint is unavailable, use `scripts/build_pdf_reportlab.py` as the PDF fallback. For Microsoft Word, run `scripts/build_docx.py` and `scripts/verify_docx.py`.
+12. Deliver the selected PDF and/or DOCX target plus Markdown, matrix PNG, source ledger, scoring results, and review checklist.
 
 ## References
 
@@ -47,7 +48,7 @@ Load only the files needed for the current task:
 - `references/source_policy.md`: source tiers, source ledger schema, citation rules, and search patterns.
 - `references/scoring_model.md`: default axes, dimensions, scoring formula, confidence handling, and CSV schema.
 - `references/templates.md`: reusable text templates for AGENTS.md, market definition, vendor factsheets, RFI questions, disclaimer, and review checklist.
-- `references/pdf_style_guide.md`: PDF/chart style rules that avoid analyst-firm imitation.
+- `references/pdf_style_guide.md`: PDF, Word, and chart style rules that avoid analyst-firm imitation.
 
 ## Scripts
 
@@ -56,7 +57,9 @@ Load only the files needed for the current task:
 - `scripts/render_matrix.py`: render an original two-axis matrix from `scoring_results.csv`.
 - `scripts/build_report.py`: render Markdown from Jinja templates and optionally write HTML/PDF when dependencies are available.
 - `scripts/build_pdf_reportlab.py`: build a simpler PDF from rendered Markdown when WeasyPrint or its native dependencies are unavailable.
+- `scripts/build_docx.py`: build a Microsoft Word `.docx` report from rendered Markdown.
 - `scripts/verify_pdf.py`: check that a PDF exists, has pages, has extractable text, and can render page PNGs.
+- `scripts/verify_docx.py`: check that a DOCX exists, is a valid Word package, has document text, and optionally includes images.
 
 Use the scripts as accelerators, not as a substitute for judgment. If dependencies are missing, install or adapt them in the report repository and document the verification result.
 
@@ -99,6 +102,6 @@ Final reports must include:
 - Independent research disclaimer.
 - Human review checklist.
 
-Before final delivery, verify that the PDF renders, tables are legible, the matrix is readable, citations resolve to the ledger, and the report does not imply the top-right vendor is automatically the correct choice.
+Before final delivery, verify the selected target format. For PDF, verify that the PDF renders, tables are legible, and page-render QA artifacts are kept outside `outputs/final`. For Microsoft Word, run structural verification with `scripts/verify_docx.py`; when document rendering tools are available, render the DOCX to page images and inspect the matrix and tables before delivery. In all formats, verify that citations resolve to the ledger and the report does not imply the top-right vendor is automatically the correct choice.
 
 Keep `outputs/final` clean for deliverables. If PDF page renders are needed for QA, write them to `outputs/draft/pdf-render-check` via `scripts/verify_pdf.py --render-dir outputs/draft/pdf-render-check`, or run `--no-render` for a clean final verification pass.

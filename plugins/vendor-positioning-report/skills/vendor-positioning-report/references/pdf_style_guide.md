@@ -1,4 +1,4 @@
-# PDF And Matrix Style Guide
+# PDF, Word, And Matrix Style Guide
 
 Use this reference when rendering the report or chart.
 
@@ -29,6 +29,14 @@ Use this reference when rendering the report or chart.
 - Include confidentiality label and page numbers.
 - Verify rendered pages, especially the matrix and wide tables.
 - Keep rendered verification PNGs outside `outputs/final`; use a draft QA folder or run a no-render verification pass before delivery.
+
+## Microsoft Word DOCX Rules
+
+- Use DOCX when the user needs review, comments, tracked edits, internal circulation, or later manual editing in Microsoft Word.
+- Build DOCX from the same rendered Markdown used for the PDF so the evidence, citations, scoring table, and source appendix remain consistent.
+- Embed the matrix PNG in the DOCX and verify it is legible.
+- Use readable heading styles, wrapped tables, repeated table headers where possible, and conservative fonts.
+- Run `scripts/verify_docx.py` before delivery. When document rendering tools are available, render the DOCX to page images and inspect the matrix and wide tables.
 
 ## CSS Baseline
 
