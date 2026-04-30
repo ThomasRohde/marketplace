@@ -35,8 +35,8 @@ Then work in this order:
 6. Create one factsheet per included vendor in `data/vendor_factsheets/`.
 7. Fill `data/scoring_evidence.csv` with cited, dimension-level scoring evidence.
 8. Run `scripts/score_vendors.py` to produce `data/scoring_results.csv`.
-9. Run `scripts/render_matrix.py` to produce the matrix PNG.
-10. Write the report Markdown, build the PDF, and run `scripts/verify_pdf.py`.
+9. Run `scripts/render_matrix.py` to produce the matrix PNG. Use the default observed-axis viewport for readability; use `--axis-mode full` only when the report needs a fixed 0-100 benchmark view.
+10. Write the report Markdown, build the PDF, and run `scripts/verify_pdf.py`. If WeasyPrint is unavailable, build the Markdown first and use `scripts/build_pdf_reportlab.py` as the PDF fallback.
 11. Deliver the PDF, Markdown, matrix PNG, source ledger, scoring results, and review checklist.
 
 ## References
@@ -55,6 +55,7 @@ Load only the files needed for the current task:
 - `scripts/score_vendors.py`: compute axis scores from `scoring_evidence.csv` and `methodology/scoring_model.yaml`.
 - `scripts/render_matrix.py`: render an original two-axis matrix from `scoring_results.csv`.
 - `scripts/build_report.py`: render Markdown from Jinja templates and optionally write HTML/PDF when dependencies are available.
+- `scripts/build_pdf_reportlab.py`: build a simpler PDF from rendered Markdown when WeasyPrint or its native dependencies are unavailable.
 - `scripts/verify_pdf.py`: check that a PDF exists, has pages, has extractable text, and can render page PNGs.
 
 Use the scripts as accelerators, not as a substitute for judgment. If dependencies are missing, install or adapt them in the report repository and document the verification result.
@@ -78,7 +79,9 @@ Use the default model unless the user provides a buyer-specific model. The stand
 
 Score each dimension from 0 to 5, then apply evidence-strength and recency modifiers. Normalize each axis to 0-100. Keep confidence separate from score so low-evidence vendors are visible without pretending certainty.
 
-Do not force an even quadrant distribution. Clustering is acceptable. Use neutral quadrant labels such as `Strategic Leaders`, `Innovation Bets`, `Execution Anchors`, and `Specialist Plays`, or adapt them to the buyer context.
+Do not force an even quadrant distribution. Clustering is acceptable in the underlying scores. For readability, the chart may zoom the X/Y display axes to the observed score range, but the report must disclose that the scores remain normalized to 0-100 and the viewport is zoomed. Use `--axis-mode full` when absolute distance from 0 or 100 is the intended visual message.
+
+Use neutral quadrant labels such as `Strategic Leaders`, `Innovation Bets`, `Execution Anchors`, and `Specialist Plays`, or adapt them to the buyer context.
 
 ## Report Standards
 
@@ -97,3 +100,5 @@ Final reports must include:
 - Human review checklist.
 
 Before final delivery, verify that the PDF renders, tables are legible, the matrix is readable, citations resolve to the ledger, and the report does not imply the top-right vendor is automatically the correct choice.
+
+Keep `outputs/final` clean for deliverables. If PDF page renders are needed for QA, write them to `outputs/draft/pdf-render-check` via `scripts/verify_pdf.py --render-dir outputs/draft/pdf-render-check`, or run `--no-render` for a clean final verification pass.

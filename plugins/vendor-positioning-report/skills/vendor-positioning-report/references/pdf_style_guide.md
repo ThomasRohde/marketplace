@@ -16,6 +16,8 @@ Use this reference when rendering the report or chart.
 - Use original quadrant labels, not analyst-firm labels.
 - Show confidence visually when possible, for example by marker size, alpha, or separate annotation.
 - Do not force even distribution. Use median thresholds, fixed thresholds, or expert-defined thresholds and disclose the method.
+- If vendors cluster because scores are all high or all low, do not change the scores to fill the chart. Zoom the display axes to the observed score range and disclose that the underlying scores remain normalized to 0-100.
+- Use a fixed 0-100 viewport only when absolute distance from the full scale is important to the reader.
 - Keep labels legible. If labels collide, abbreviate vendor names in the chart and include a legend or table.
 - Include an "as of" note in the chart.
 
@@ -26,6 +28,7 @@ Use this reference when rendering the report or chart.
 - Put page breaks before major sections.
 - Include confidentiality label and page numbers.
 - Verify rendered pages, especially the matrix and wide tables.
+- Keep rendered verification PNGs outside `outputs/final`; use a draft QA folder or run a no-render verification pass before delivery.
 
 ## CSS Baseline
 

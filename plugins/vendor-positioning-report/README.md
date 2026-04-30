@@ -48,7 +48,7 @@ The `vendor-positioning-report` skill activates automatically when you ask to:
 - **References**: `source_policy.md` — source tiers, source ledger schema, citation rules, and search patterns
 - **References**: `templates.md` — reusable text templates for AGENTS.md, factsheets, RFI questions, disclaimer, and review checklist
 - **References**: `pdf_style_guide.md` — PDF and chart style rules that avoid analyst-firm imitation
-- **Scripts**: `scaffold_report.py`, `score_vendors.py`, `render_matrix.py`, `build_report.py`, `verify_pdf.py`
+- **Scripts**: `scaffold_report.py`, `score_vendors.py`, `render_matrix.py`, `build_report.py`, `build_pdf_reportlab.py` (WeasyPrint fallback), `verify_pdf.py`
 - **Agent**: `agents/openai.yaml` — OpenAI agent interface definition
 
 ## License

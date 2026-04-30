@@ -6,7 +6,9 @@ Use this reference when designing or applying the scoring model.
 
 The scoring model must be transparent, repeatable, evidence-based, adjustable to buyer context, resistant to vendor marketing hype, and explicit about uncertainty.
 
-Do not force vendors into a pleasing visual distribution. If all vendors are weak, the chart should show that. If many vendors are strong, clustering is acceptable.
+Do not force vendors into a pleasing visual distribution. If all vendors are weak, the scores should show that. If many vendors are strong, clustering is acceptable in the scoring results.
+
+For the matrix image, it is acceptable to zoom the X/Y display axes to the observed score range so the selected vendors can be compared clearly across the 2-by-2. This is a visualization choice only: do not change raw scores, normalized 0-100 scores, thresholds, or quadrant assignments to fill space. Disclose the viewport in the chart note or report text.
 
 ## Default Axes
 

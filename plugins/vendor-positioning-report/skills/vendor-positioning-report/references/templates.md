@@ -29,9 +29,9 @@ Create independent, evidence-based vendor evaluation reports for internal enterp
 3. Define the market and inclusion criteria before scoring vendors.
 4. Collect evidence into `data/source_ledger.csv`.
 5. Score vendors using `methodology/scoring_model.yaml`.
-6. Render an original two-axis matrix.
-7. Build Markdown and PDF outputs.
-8. Verify PDF, citations, scoring, and legal/IP guardrails.
+6. Render an original two-axis matrix; disclose observed-axis zoom when used.
+7. Build Markdown and PDF outputs; use ReportLab fallback if WeasyPrint is unavailable.
+8. Verify PDF, citations, scoring, and legal/IP guardrails. Keep render-check PNGs outside `outputs/final`.
 ```
 
 ## Market Definition
@@ -140,6 +140,7 @@ Notes:
 - [ ] Outlier scores reviewed
 - [ ] Low-confidence vendors marked
 - [ ] Thresholds documented
+- [ ] Matrix axis viewport documented
 
 Notes:
 
@@ -169,6 +170,7 @@ Notes:
 - [ ] Tables legible
 - [ ] No broken layout
 - [ ] Final files present
+- [ ] Render-check PNGs kept outside `outputs/final`
 
 Notes:
 

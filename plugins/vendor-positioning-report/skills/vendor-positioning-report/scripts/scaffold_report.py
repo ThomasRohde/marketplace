@@ -14,6 +14,7 @@ HELPER_SCRIPTS = [
     "score_vendors.py",
     "render_matrix.py",
     "build_report.py",
+    "build_pdf_reportlab.py",
     "verify_pdf.py",
 ]
 
@@ -108,6 +109,7 @@ def report_config(market: str, market_slug: str, as_of_date: str, owner: str, bu
             '  bottom_right_label: "Execution Anchors"',
             '  bottom_left_label: "Specialist Plays"',
             '  threshold_method: "median"',
+            '  axis_display: "observed"',
             "  show_confidence_bands: true",
             "",
             "outputs:",
@@ -150,9 +152,9 @@ Create independent, evidence-based vendor evaluation reports for internal enterp
 6. Collect evidence into `data/source_ledger.csv`.
 7. Create vendor factsheets with citations.
 8. Score vendors using `methodology/scoring_model.yaml`.
-9. Render an original two-axis matrix using `scripts/render_matrix.py`.
-10. Build Markdown and PDF outputs using `scripts/build_report.py`.
-11. Run `scripts/verify_pdf.py` and fix layout, citation, or scoring issues.
+9. Render an original two-axis matrix using `scripts/render_matrix.py`; use observed-axis zoom for readability unless a fixed 0-100 benchmark view is required.
+10. Build Markdown and PDF outputs using `scripts/build_report.py`; if WeasyPrint is unavailable, use `scripts/build_pdf_reportlab.py`.
+11. Run `scripts/verify_pdf.py` and fix layout, citation, or scoring issues; keep rendered QA pages in `outputs/draft`.
 12. Produce final PDF, Markdown, matrix PNG, source ledger, scoring results, and review checklist.
 
 ## Bank-specific checks
@@ -370,7 +372,7 @@ Research cut-off date: {{ config.market.as_of_date }}.
 
 ![Vendor positioning matrix](./{{ config.outputs.matrix_png.split("/")[-1] }})
 
-The matrix is directional and based on evidence available as of {{ config.market.as_of_date }}. It should not be treated as an automatic vendor selection decision.
+The matrix is directional. Scores are normalized to 0-100 from the documented scoring model. When the chart axes are zoomed to the observed score range, the report must say so explicitly; this improves readability without changing the underlying scores or thresholds. It should not be treated as an automatic vendor selection decision.
 
 ## Vendor scores
 
@@ -525,6 +527,7 @@ Notes:
 - [ ] Outlier scores reviewed
 - [ ] Low-confidence vendors marked
 - [ ] Thresholds documented
+- [ ] Matrix axis viewport documented
 
 Notes:
 
@@ -554,6 +557,7 @@ Notes:
 - [ ] Tables legible
 - [ ] No broken layout
 - [ ] Final files present
+- [ ] Render-check PNGs kept outside `outputs/final`
 
 Notes:
 
@@ -614,6 +618,7 @@ def scaffold(args: argparse.Namespace) -> None:
     print("1. Define the market and inclusion criteria.")
     print("2. Populate data/source_ledger.csv and data/scoring_evidence.csv.")
     print("3. Run scripts/score_vendors.py, scripts/render_matrix.py, scripts/build_report.py, and scripts/verify_pdf.py.")
+    print("4. If WeasyPrint cannot write a PDF, run scripts/build_pdf_reportlab.py against the rendered Markdown.")
 
 
 def main() -> None:

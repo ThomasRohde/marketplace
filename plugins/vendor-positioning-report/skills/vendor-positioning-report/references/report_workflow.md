@@ -31,6 +31,7 @@ vendor-positioning-report/
     score_vendors.py
     render_matrix.py
     build_report.py
+    build_pdf_reportlab.py
     verify_pdf.py
   outputs/
     draft/
@@ -63,9 +64,9 @@ outputs/final/<report-name>.pdf
 6. Record evidence in `data/source_ledger.csv`.
 7. Create vendor factsheets with citations.
 8. Score vendors using `methodology/scoring_model.yaml`.
-9. Render an original two-axis matrix.
+9. Render an original two-axis matrix. Use observed-axis zoom for readable vendor comparison unless the report explicitly needs a fixed 0-100 benchmark view.
 10. Write the Markdown report.
-11. Build the PDF and verify rendered pages.
+11. Build the PDF and verify rendered pages. If WeasyPrint cannot run because native dependencies are unavailable, build Markdown/HTML first and then use the ReportLab fallback script.
 12. Deliver final PDF, Markdown, matrix PNG, source ledger, scoring results, and review checklist.
 
 ## Market Definition Requirements
@@ -140,6 +141,7 @@ Methodology gate:
 - Scoring dimensions and weights are published.
 - Confidence levels are published.
 - Threshold method is explained.
+- Matrix axis viewport is explained when the chart is zoomed to observed scores.
 - No forced distribution is used unless explicitly disclosed.
 
 Legal/IP gate:
@@ -159,6 +161,7 @@ PDF gate:
 - Links work or source appendix shows URLs.
 - Page numbers and confidentiality label are present.
 - Markdown source and PDF are consistent.
+- Rendered QA page PNGs are kept in `outputs/draft`, not mixed into `outputs/final`.
 
 Decision usefulness gate:
 

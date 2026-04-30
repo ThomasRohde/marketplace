@@ -83,15 +83,19 @@ def write_pdf_or_html(md_path: Path, pdf_path: Path, css_path: Path | None) -> b
 
     try:
         from weasyprint import CSS, HTML
-    except ImportError:
-        print(f"WeasyPrint is not installed; wrote HTML fallback to {html_path}")
+    except Exception as exc:  # pragma: no cover - environment dependent
+        print(f"WeasyPrint is unavailable ({exc}); wrote HTML fallback to {html_path}")
         return False
 
     stylesheets = [CSS(filename=str(css_path))] if css_path and css_path.exists() else None
-    HTML(string=rendered_html, base_url=str(md_path.parent)).write_pdf(
-        str(pdf_path),
-        stylesheets=stylesheets,
-    )
+    try:
+        HTML(string=rendered_html, base_url=str(md_path.parent)).write_pdf(
+            str(pdf_path),
+            stylesheets=stylesheets,
+        )
+    except Exception as exc:  # pragma: no cover - environment dependent
+        print(f"WeasyPrint failed ({exc}); wrote HTML fallback to {html_path}")
+        return False
     return True
 
 
