@@ -255,6 +255,19 @@
       "repository": "https://github.com/ThomasRohde/marketplace",
       "keywords": ["vendor", "market-analysis", "positioning-matrix", "due-diligence", "sourcing", "evaluation", "procurement", "enterprise-architecture"],
       "category": "productivity"
+    },
+    {
+      "name": "motion-keynote",
+      "source": "./plugins/motion-keynote",
+      "description": "Create cinematic, presenter-driven motion graphics presentations and interactive standalone HTML decks with animated scenes, data, physical metaphors, and staged reveals",
+      "version": "1.0.0",
+      "author": {
+        "name": "Thomas Klok Rohde",
+        "email": "thomas@rohde.name"
+      },
+      "repository": "https://github.com/ThomasRohde/marketplace",
+      "keywords": ["motion-graphics", "keynote", "presentation", "slides", "html-deck", "canvas", "animation", "storytelling"],
+      "category": "design"
     }
   ]
 }

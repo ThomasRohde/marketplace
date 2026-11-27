@@ -221,6 +221,17 @@ Create independent, evidence-based vendor positioning matrix reports with source
 
 **Keywords:** vendor, market-analysis, positioning-matrix, due-diligence, sourcing, evaluation, procurement, enterprise-architecture
 
+### motion-keynote
+
+Create cinematic, presenter-driven motion graphics presentations and interactive standalone HTML decks with animated scenes, data, physical metaphors, and staged reveals.
+
+**Install:**
+```shell
+/plugin install motion-keynote@thomas-rohde-plugins
+```
+
+**Keywords:** motion-graphics, keynote, presentation, slides, html-deck, canvas, animation, storytelling
+
 ## Managing Updates
 
 Update your local copy of this marketplace:
@@ -258,10 +269,13 @@ marketplace/
 │   ├── drawio/              # DrawIO diagram plugin
 │   ├── improve-skill/       # Skill improvement plugin
 │   ├── jarchi/              # jArchi scripting plugin
+│   ├── motion-keynote/      # Cinematic motion graphics presentations
 │   ├── plugin-integrator/   # Skill-to-plugin integration
 │   ├── prd-writer/          # PRD writing with ambiguity tracking
 │   ├── sapphire-design/     # Sapphire design system plugin
-│   └── skill-creator/       # Skill creation & eval plugin│   └── vendor-positioning-report/ # Independent vendor positioning matrix reports└── README.md               # This file
+│   ├── skill-creator/       # Skill creation & eval plugin
+│   └── vendor-positioning-report/ # Independent vendor positioning matrix reports
+└── README.md               # This file
 ```
 
 ## Contact

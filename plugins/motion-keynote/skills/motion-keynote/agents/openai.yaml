@@ -1,0 +1,4 @@
+interface:
+  display_name: "Motion Keynote"
+  short_description: "Build cinematic, presenter-driven motion graphics decks"
+  default_prompt: "Use $motion-keynote to create a presenter-driven motion graphics deck from my brief."

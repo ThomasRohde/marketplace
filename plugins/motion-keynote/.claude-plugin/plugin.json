@@ -1,0 +1,9 @@
+{
+  "name": "motion-keynote",
+  "version": "1.0.0",
+  "description": "Create cinematic, presenter-driven motion graphics presentations and interactive standalone HTML decks with animated scenes, data, physical metaphors, and staged reveals",
+  "author": {
+    "name": "Thomas Klok Rohde"
+  },
+  "keywords": ["motion-graphics", "keynote", "presentation", "slides", "html-deck", "canvas", "animation", "storytelling"]
+}
